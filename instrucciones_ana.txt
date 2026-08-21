@@ -1,0 +1,27 @@
+============================================================================
+INSTRUCCIONES DE ENTREGA - SPRINT 3 (BD NO SQL)
+INTEGRANTE: Ana Felix (Tú)
+ROL: Líder de Implementación y NoSQL
+============================================================================
+
+¡Hola Ana! Tienes todo listo para entregar el Sprint 3 de Gestión de Base de Datos.
+
+TUS TAREAS PARA EL AULA VIRTUAL:
+1. Exporta el informe "informe_bd_agropacayales.md" a PDF/Word. Sube el Informe Grupal completo al aula virtual.
+2. Agrega de forma individual tus capturas de la Actividad Individual (Paso 1, 2 y 3) de instalación y CRUD de MongoDB local.
+3. Comprime la carpeta "mongodb_scripts/" con los archivos de código y adjúntala como anexo.
+4. Sube el enlace del video grupal.
+
+TU SCRIPT PARA LA GRABACIÓN DEL VIDEO (Minuto 6:30 a 10:00):
+Mostrarás VS Code con los archivos de la carpeta "mongodb_scripts/", y ejecutarás los scripts en la terminal para que se vea la salida de resultados. Luego mostrarás los datos poblados en tu Compass conectado a Atlas.
+
+Dirás lo siguiente:
+"Gracias, Alex. Mi nombre es Ana Felix, y yo explicaré la implementación del esquema fitosanitario y la analítica en MongoDB.
+
+En el archivo schema_validation.js, definimos las reglas de validación en JSON Schema para nuestra colección fichas_campo. Como observan, validamos datos estrictos como los IDs relacionados de SQL Server (cultivo_id, usuario_id), pero mantenemos la flexibilidad usando el objeto observaciones_dinamicas. Esto nos permite agregar grados Brix para uvas o niveles de ácaros para arándanos sin cambiar la estructura.
+
+Procederé a ejecutar el script insert_data.js en nuestra consola para simular registros agrícolas peruanos reales... Como ven, la inserción ha sido exitosa en el clúster remoto. Ahora, ejecutando queries.js, mostramos el potencial de MongoDB:
+
+Primero, filtramos rápidamente las fichas de campo en estado 'Crítico', identificando una plaga de Araña Roja en los arándanos. Segundo, ejecutamos un Aggregation Pipeline que promedia la humedad y temperatura por parcela utilizando los logs de sensores. Esto nos permite saber, en tiempo real, qué cultivos necesitan una orden de riego inmediata en SQL Server.
+
+Concluimos que la persistencia políglota es la mejor opción para Agropacayales: mantiene el sistema ordenado, rápido y preparado para operar tanto en oficinas administrativas como en medio de los campos de cultivo. Muchas gracias."

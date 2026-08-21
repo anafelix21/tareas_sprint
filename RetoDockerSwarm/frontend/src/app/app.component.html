@@ -1,0 +1,61 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Gestión de Agro Pacayales (Parcelas)</h2>
+  
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title">{{ parcelaActual.id ? 'Editar Parcela' : 'Nueva Parcela' }}</h4>
+      <form (ngSubmit)="guardarParcela()">
+        <div class="mb-3">
+          <label>Nombre de la Parcela</label>
+          <input type="text" class="form-control" name="nombre" [(ngModel)]="parcelaActual.nombre" required>
+        </div>
+        <div class="mb-3">
+          <label>Tipo de Cultivo</label>
+          <input type="text" class="form-control" name="cultivo" [(ngModel)]="parcelaActual.cultivo" required>
+        </div>
+        <div class="mb-3">
+          <label>Estado</label>
+          <select class="form-control" name="estado" [(ngModel)]="parcelaActual.estado">
+            <option>Activo</option>
+            <option>Inactivo</option>
+            <option>En Cosecha</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-secondary ms-2" (click)="limpiarFormulario()">Cancelar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <table class="table table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre de la Parcela</th>
+            <th>Cultivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of parcelas">
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>{{ p.cultivo }}</td>
+            <td>
+              <span class="badge" [ngClass]="{'bg-success': p.estado === 'Activo', 'bg-warning': p.estado === 'En Cosecha', 'bg-secondary': p.estado === 'Inactivo'}">
+                {{ p.estado }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-warning btn-sm me-2" (click)="editarParcela(p)">Editar</button>
+              <button class="btn btn-danger btn-sm" (click)="eliminarParcela(p.id)">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

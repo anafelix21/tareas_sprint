@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 export class AppComponent implements OnInit {
   parcelas: any[] = [];
   parcelaActual: any = { nombre: '', cultivo: '', estado: 'Activo' };
-  apiUrl = 'http://localhost:8080/api/parcelas';
+  apiUrl = 'http://' + window.location.hostname + ':8080/api/parcelas';
 
   constructor(private http: HttpClient) {}
 

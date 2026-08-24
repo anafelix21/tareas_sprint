@@ -1,0 +1,134 @@
+[
+  {
+    "cultivo_id": 1,
+    "usuario_id": 11,
+    "fecha_registro": { "$date": "2026-08-15T08:30:00Z" },
+    "etapa_fenologica": "Crecimiento",
+    "estado_cultivo": "Excelente",
+    "clima": {
+      "temperatura_amb": 24.5,
+      "humedad_relativa": 65.0,
+      "condicion": "Despejado"
+    },
+    "necesidades": {
+      "riego": false,
+      "fumigacion": false
+    },
+    "diagnostico": "Desarrollo foliar óptimo. No se observan plagas ni deficiencias de nutrientes.",
+    "observaciones_dinamicas": {
+      "altura_promedio_cm": 85.2,
+      "coloracion_hojas": "Verde Oscuro",
+      "vigor": "Alto"
+    },
+    "alertas": [],
+    "galeria_fotos": [
+      "https://storage.agropacayales.com/fotos/parcela1_maiz_c_1.jpg",
+      "https://storage.agropacayales.com/fotos/parcela1_maiz_c_2.jpg"
+    ]
+  },
+  {
+    "cultivo_id": 2,
+    "usuario_id": 12,
+    "fecha_registro": { "$date": "2026-08-16T09:15:00Z" },
+    "etapa_fenologica": "Floración",
+    "estado_cultivo": "Regular",
+    "clima": {
+      "temperatura_amb": 28.2,
+      "humedad_relativa": 50.0,
+      "condicion": "Nublado parcial"
+    },
+    "necesidades": {
+      "riego": true,
+      "fumigacion": true,
+      "detalle_tratamiento": "Aplicación de fungicida orgánico preventivo contra roya del espárrago."
+    },
+    "diagnostico": "Presencia inicial de manchas foliares en el sector B. Se detecta resequedad en la superficie del suelo.",
+    "observaciones_dinamicas": {
+      "porcentaje_floracion": 35.0,
+      "densidad_tallos_m2": 12,
+      "humedad_suelo_tensiometro": "18cb (Seco)"
+    },
+    "alertas": ["Estrés Hídrico", "Presencia de Hongo (Puccinia asparagi)"],
+    "galeria_fotos": [
+      "https://storage.agropacayales.com/fotos/parcela2_esparrago_fl_1.jpg"
+    ]
+  },
+  {
+    "cultivo_id": 3,
+    "usuario_id": 15,
+    "fecha_registro": { "$date": "2026-08-17T07:45:00Z" },
+    "etapa_fenologica": "Fructificación",
+    "estado_cultivo": "Bueno",
+    "clima": {
+      "temperatura_amb": 21.0,
+      "humedad_relativa": 78.0,
+      "condicion": "Neblina matutina"
+    },
+    "necesidades": {
+      "riego": false,
+      "fumigacion": false
+    },
+    "diagnostico": "Frutos cuajados en buen estado general. Riego adecuado en base a lecturas de sensores automáticos.",
+    "observaciones_dinamicas": {
+      "diametro_fruto_promedio_mm": 45.3,
+      "conteo_frutos_por_arbol": 110,
+      "conductividad_electrica_suelo": 1.2
+    },
+    "alertas": [],
+    "galeria_fotos": []
+  },
+  {
+    "cultivo_id": 4,
+    "usuario_id": 22,
+    "fecha_registro": { "$date": "2026-08-18T10:00:00Z" },
+    "etapa_fenologica": "Maduración",
+    "estado_cultivo": "Crítico",
+    "clima": {
+      "temperatura_amb": 31.5,
+      "humedad_relativa": 42.0,
+      "condicion": "Calor extremo"
+    },
+    "necesidades": {
+      "riego": true,
+      "fumigacion": true,
+      "detalle_tratamiento": "Control químico urgente con acaricida selectivo Abamectina 1.8%."
+    },
+    "diagnostico": "Fuerte infestación de Araña Roja (Tetranychus urticae) en hojas maduras y frutos. Deshidratación severa observable por marchitez.",
+    "observaciones_dinamicas": {
+      "nivel_infestacion": "Crítico (>20 ácaros por hoja)",
+      "perdida_fruta_estimada_porcentaje": 15.0,
+      "ph_sustrato": 5.8
+    },
+    "alertas": ["Infestación de Araña Roja", "Estrés Térmico Severo"],
+    "galeria_fotos": [
+      "https://storage.agropacayales.com/fotos/parcela4_arandano_plaga_1.jpg",
+      "https://storage.agropacayales.com/fotos/parcela4_arandano_plaga_2.jpg"
+    ]
+  },
+  {
+    "cultivo_id": 5,
+    "usuario_id": 11,
+    "fecha_registro": { "$date": "2026-08-19T08:00:00Z" },
+    "etapa_fenologica": "Maduración",
+    "estado_cultivo": "Bueno",
+    "clima": {
+      "temperatura_amb": 23.0,
+      "humedad_relativa": 70.0,
+      "condicion": "Despejado"
+    },
+    "necesidades": {
+      "riego": true,
+      "fumigacion": false
+    },
+    "diagnostico": "Racimos ganando grados Brix. Se incrementará el riego ligeramente según plan de precosecha.",
+    "observaciones_dinamicas": {
+      "grados_brix": 14.5,
+      "peso_promedio_racimo_g": 450,
+      "estado_malla_antiapajaros": "Intacto"
+    },
+    "alertas": [],
+    "galeria_fotos": [
+      "https://storage.agropacayales.com/fotos/parcela5_uva_maduracion.jpg"
+    ]
+  }
+]

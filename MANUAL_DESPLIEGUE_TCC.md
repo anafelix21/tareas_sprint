@@ -41,54 +41,114 @@
 
 ---
 
-### Paso 1.2: Conexión SSH e Instalación de Docker / Docker Compose
-1.  Abrir la terminal local (Git Bash o PowerShell) en la carpeta donde descargaste la llave `tcc-key.pem`.
-2.  Otorgar permisos correctos a la llave (solo en Linux/MacOS, en Windows omitir):
-    ```bash
-    chmod 400 tcc-key.pem
-    ```
-3.  Conectarse al servidor usando la IP pública de AWS EC2:
-    ```bash
-    ssh -i "tcc-key.pem" ubuntu@<IP_PUBLICA_EC2>
-    ```
-4.  **Instalar Docker y Docker Compose** en el servidor de Ubuntu ejecutando:
-    ```bash
-    sudo apt-get update -y
-    sudo apt-get install -y docker.io docker-compose
-    sudo systemctl start docker
-    sudo systemctl enable docker
-    # Permitir usar docker sin sudo
-    sudo usermod -aG docker ubuntu
-    newgrp docker
-    ```
+### Paso 1.2: Alternativas de Despliegue de la Aplicación
+
+Tienes dos opciones para realizar el despliegue del aplicativo en AWS. Elige la que más te sea conveniente:
+
+#### 🚀 MÉTODO A: Despliegue Automático (Recomendado - ¡Cero comandos en terminal!)
+
+Si no deseas utilizar la terminal (`cmd`, Git Bash o PowerShell) ni ingresar comandos manualmente por SSH, puedes automatizar todo el proceso configurando el script de **User Data** (Datos de usuario) en la consola de AWS durante la creación de la instancia:
+
+1. Al crear la instancia EC2 en el paso 1.1, despliega la sección **Advanced Details** (Detalles avanzados) en la parte inferior del formulario.
+2. Baja hasta encontrar el campo de texto **User data** (Datos de usuario).
+3. Pega el siguiente script exactamente como se muestra a continuación:
+
+```bash
+#!/bin/bash
+# Registrar la salida para depuración si fuera necesario
+exec > /var/log/user-data.log 2>&1
+echo "=== INICIANDO DESPLIEGUE AUTOMÁTICO DE AGROPACAYALES ==="
+
+# 1. Configurar 2GB de memoria Swap (Indispensable para evitar congelamientos en t2.micro)
+echo "Configurando memoria Swap..."
+fallocate -l 2G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo "/swapfile none swap sw 0 0" >> /etc/fstab
+
+# 2. Actualizar el sistema e instalar Docker y Docker Compose
+echo "Instalando Docker..."
+apt-get update -y
+apt-get install -y docker.io docker-compose
+
+# 3. Iniciar y habilitar el servicio de Docker
+systemctl start docker
+systemctl enable docker
+
+# 4. Agregar al usuario ubuntu al grupo docker
+usermod -aG docker ubuntu
+
+# 5. Inicializar Docker Swarm (Indispensable para que funcione el driver overlay en docker-compose)
+echo "Inicializando Docker Swarm..."
+docker swarm init --advertise-addr 127.0.0.1 || true
+
+# 6. Clonar el repositorio en la rama tcc_despliegue
+echo "Clonando repositorio..."
+cd /home/ubuntu
+git clone -b tcc_despliegue https://github.com/anafelix21/tareas_sprint.git
+chown -R ubuntu:ubuntu /home/ubuntu/tareas_sprint
+
+# 7. Levantar todos los servicios del proyecto con docker-compose
+echo "Construyendo y levantando contenedores..."
+cd /home/ubuntu/tareas_sprint/RetoDockerSwarm
+docker-compose up -d --build
+
+echo "=== DESPLIEGUE AUTOMÁTICO COMPLETADO ==="
+```
+
+4. Haz clic en **Launch Instance** (Lanzar Instancia).
+5. Espera de **3 a 5 minutos** para que la instancia se cree, instale Docker, descargue el código y compile/levante los contenedores en segundo plano.
+6. ¡Listo! Puedes pasar directamente al **Paso 3.1** para validar el funcionamiento usando la IP pública de tu instancia. No necesitas abrir terminales ni ingresar ningún comando manual.
 
 ---
 
-## 2️⃣ PASO A PASO: DESPLIEGUE DEL APLICATIVO
+#### 💻 MÉTODO B: Despliegue Manual (Vía Terminal / SSH)
 
-### Paso 2.1: Clonar el repositorio en la rama `tcc_despliegue`
-1.  En la terminal SSH del servidor de AWS EC2, clonar la rama del proyecto:
-    ```bash
-    git clone -b tcc_despliegue https://github.com/anafelix21/tareas_sprint.git
-    cd tareas_sprint/RetoDockerSwarm
-    ```
-    *Nota: La carpeta `RetoDockerSwarm` contiene el código del frontend (Angular), backend (WebFlux) y el archivo de orquestación `docker-compose.yml` listos.*
+Si prefieres realizar el proceso de forma manual o necesitas grabarlo para tu exposición, sigue las siguientes instrucciones:
 
-### Paso 2.2: Construir y Levantar los Contenedores
-1.  Levantar todo el stack en segundo plano mediante Docker Compose:
-    ```bash
-    docker-compose up -d --build
-    ```
-    *Este comando descargará MongoDB de Docker Hub, compilará el código de Spring WebFlux generando su Dockerfile, compilará la SPA de Angular en Nginx, y enlazará los tres servicios en una red interna privada.*
-2.  Verificar que los tres contenedores estén ejecutándose sin problemas:
-    ```bash
-    docker ps
-    ```
-    Deben visualizarse tres contenedores activos: `mongodb`, `backend` y `frontend`.
-3.  (Opcional) Ver los logs del backend para asegurar la conexión con MongoDB:
-    ```bash
-    docker logs -f backend
-    ```
+##### Subpaso B.1: Conexión SSH al Servidor
+1. Abrir la terminal local (Git Bash o PowerShell) en la carpeta donde descargaste la llave `tcc-key.pem`.
+2. Otorgar permisos correctos a la llave (solo en Linux/MacOS, en Windows omitir):
+   ```bash
+   chmod 400 tcc-key.pem
+   ```
+3. Conectarse al servidor usando la IP pública de AWS EC2:
+   ```bash
+   ssh -i "tcc-key.pem" ubuntu@<IP_PUBLICA_EC2>
+   ```
+
+##### Subpaso B.2: Instalación de Docker y Docker Compose
+Ejecuta los siguientes comandos en la terminal SSH conectada al servidor:
+```bash
+sudo apt-get update -y
+sudo apt-get install -y docker.io docker-compose
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo usermod -aG docker ubuntu
+newgrp docker
+```
+
+##### Subpaso B.3: Clonar el repositorio y levantar los contenedores
+1. En la misma terminal SSH, clona el proyecto y ve al directorio correspondiente:
+   ```bash
+   git clone -b tcc_despliegue https://github.com/anafelix21/tareas_sprint.git
+   cd tareas_sprint/RetoDockerSwarm
+   ```
+2. Levanta todo el stack en segundo plano mediante Docker Compose:
+   ```bash
+   docker-compose up -d --build
+   ```
+   *Este comando descargará MongoDB de Docker Hub, compilará el código de Spring WebFlux generando su Dockerfile, compilará la SPA de Angular en Nginx, y enlazará los tres servicios en una red interna privada.*
+3. Verifica que los tres contenedores estén ejecutándose sin problemas:
+   ```bash
+   docker ps
+   ```
+   Deben visualizarse tres contenedores activos: `mongodb`, `backend` y `frontend`.
+4. (Opcional) Ver los logs del backend para asegurar la conexión con MongoDB:
+   ```bash
+   docker logs -f backend
+   ```
 
 ---
 

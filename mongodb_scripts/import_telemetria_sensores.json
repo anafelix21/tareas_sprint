@@ -1,0 +1,82 @@
+[
+  {
+    "parcela_id": 1,
+    "timestamp": { "$date": "2026-08-20T08:00:00Z" },
+    "tipo_sensor": "Humedad Suelo",
+    "lectura": 32.5,
+    "bateria_sensor": 0.95,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 1,
+    "timestamp": { "$date": "2026-08-20T08:00:00Z" },
+    "tipo_sensor": "Temperatura Suelo",
+    "lectura": 21.4,
+    "bateria_sensor": 0.95,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 2,
+    "timestamp": { "$date": "2026-08-20T08:05:00Z" },
+    "tipo_sensor": "Humedad Suelo",
+    "lectura": 19.8,
+    "bateria_sensor": 0.88,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 2,
+    "timestamp": { "$date": "2026-08-20T08:05:00Z" },
+    "tipo_sensor": "PH Suelo",
+    "lectura": 6.8,
+    "bateria_sensor": 0.85,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 4,
+    "timestamp": { "$date": "2026-08-20T08:10:00Z" },
+    "tipo_sensor": "Humedad Suelo",
+    "lectura": 15.2,
+    "bateria_sensor": 0.76,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 4,
+    "timestamp": { "$date": "2026-08-20T08:10:00Z" },
+    "tipo_sensor": "Temperatura Suelo",
+    "lectura": 29.8,
+    "bateria_sensor": 0.76,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 4,
+    "timestamp": { "$date": "2026-08-20T08:20:00Z" },
+    "tipo_sensor": "Luminosidad",
+    "lectura": 85000.0,
+    "bateria_sensor": 0.75,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 5,
+    "timestamp": { "$date": "2026-08-20T08:25:00Z" },
+    "tipo_sensor": "Humedad Suelo",
+    "lectura": 0.0,
+    "bateria_sensor": 0.05,
+    "estado_dispositivo": "Falla"
+  },
+  {
+    "parcela_id": 3,
+    "timestamp": { "$date": "2026-08-20T08:30:00Z" },
+    "tipo_sensor": "Flujo Agua",
+    "lectura": 12.4,
+    "bateria_sensor": 0.92,
+    "estado_dispositivo": "Activo"
+  },
+  {
+    "parcela_id": 3,
+    "timestamp": { "$date": "2026-08-20T08:45:00Z" },
+    "tipo_sensor": "Flujo Agua",
+    "lectura": 0.0,
+    "bateria_sensor": 0.92,
+    "estado_dispositivo": "Activo"
+  }
+]

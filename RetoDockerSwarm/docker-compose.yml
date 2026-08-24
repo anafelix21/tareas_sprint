@@ -61,8 +61,7 @@ services:
 
 networks:
   ms-net:
-    driver: overlay
-    attachable: true
+    driver: bridge
 
 volumes:
   mongodb-data:
